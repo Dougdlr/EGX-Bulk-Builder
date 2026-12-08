@@ -84,6 +84,7 @@
         ['nav-tab-extractor', 'module-extractor'],
         ['nav-tab-bulk-editor', 'module-bulk-editor'],
         ['nav-tab-tasks', 'module-tasks'],
+        ['nav-tab-report', 'module-report'],
     ];
     window.EGXActivateTab = target =>
         tabs.forEach(([b2, m2]) => {

@@ -12,7 +12,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000000'/%3E%3Ctext x='50' y='64' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='%23ffffff' text-anchor='middle'%3EEGX%3C/text%3E%3C/svg%3E">
 
     <!-- Manifesto PWA + service worker -->
-    <script src="js/boot/pwa-manifest.js?v=16.5"></script>
+    <script src="js/boot/pwa-manifest.js?v=18.5"></script>
 
     <!-- Tailwind: vendor/tailwind.css (offline). Se faltar, carrega o CDN com versão fixa. -->
     <script>
@@ -37,19 +37,20 @@
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('egx-intro');setTimeout(function(){document.documentElement.classList.remove('egx-intro')},2500)}}catch(e){}</script>
 <script>try{var t=JSON.parse(localStorage.getItem('egx_theme_v1')||'{}'),d=document.documentElement;d.dataset.egxTheme=t.mode||'egx';if(t.tint)d.style.setProperty('--egx-tint',t.tint);if(t.wall!=null)d.style.setProperty('--egx-wall-opacity',t.wall/100);if(t.blur!=null)d.style.setProperty('--egx-glass-blur',t.blur+'px');d.dataset.egxHome=t.home||'default';if(t.homeDim!=null)d.style.setProperty('--egx-home-dim',t.homeDim/100)}catch(e){}</script>
 
-    <link rel="stylesheet" href="css/base.css?v=16.5">
-    <link rel="stylesheet" href="css/polish.css?v=16.5">
-    <link rel="stylesheet" href="css/theme.css?v=16.5">
-    <link rel="stylesheet" href="css/creator-texts.css?v=16.5">
-    <link rel="stylesheet" href="css/name-suffix.css?v=16.5">
-    <link rel="stylesheet" href="css/tasks.css?v=16.5">
-    <link rel="stylesheet" href="css/launcher.css?v=16.5">
-    <link rel="stylesheet" href="css/app-shell.css?v=16.5">
-    <link rel="stylesheet" href="css/bulk-editor.css?v=16.5">
-    <link rel="stylesheet" href="css/experience.css?v=16.5">
-    <link rel="stylesheet" href="css/home.css?v=16.5">
-    <link rel="stylesheet" href="css/creator-layout.css?v=16.5">
-    <link rel="stylesheet" href="css/creator-v2.css?v=16.5">
+    <link rel="stylesheet" href="css/base.css?v=18.5">
+    <link rel="stylesheet" href="css/polish.css?v=18.5">
+    <link rel="stylesheet" href="css/theme.css?v=18.5">
+    <link rel="stylesheet" href="css/creator-texts.css?v=18.5">
+    <link rel="stylesheet" href="css/name-suffix.css?v=18.5">
+    <link rel="stylesheet" href="css/tasks.css?v=18.5">
+    <link rel="stylesheet" href="css/launcher.css?v=18.5">
+    <link rel="stylesheet" href="css/app-shell.css?v=18.5">
+    <link rel="stylesheet" href="css/bulk-editor.css?v=18.5">
+    <link rel="stylesheet" href="css/experience.css?v=18.5">
+    <link rel="stylesheet" href="css/home.css?v=18.5">
+    <link rel="stylesheet" href="css/creator-layout.css?v=18.5">
+    <link rel="stylesheet" href="css/creator-v2.css?v=18.5">
+    <link rel="stylesheet" href="css/report.css?v=18.5">
 </head>
 <body class="bg-black text-slate-200 min-h-screen flex flex-col selection:bg-purple-500/30 selection:text-purple-200 overflow-x-hidden relative">
 
@@ -206,7 +207,7 @@
      <p class="egx-home-label">Dicas rápidas</p>
      <ul>
       <li><span class="egx-kbd">Ctrl K</span> busca e executa qualquer ação</li>
-      <li><span class="egx-kbd">Alt 1–5</span> troca de seção dentro do projeto</li>
+      <li><span class="egx-kbd">Alt 1–6</span> troca de seção dentro do projeto</li>
       <li><span class="egx-kbd">?</span> mostra todos os atalhos</li>
      </ul>
     </section>
@@ -259,6 +260,9 @@
                 </button>
                 <button id="nav-tab-tasks" type="button" role="tab" aria-selected="false" aria-controls="module-tasks" class="tab-btn" title="Tarefas do dia (Alt+5)">
                     <span class="tab-ico" aria-hidden="true">📝</span><span class="tab-label">Tarefas do dia</span><kbd class="tab-key">5</kbd>
+                </button>
+                <button id="nav-tab-report" type="button" role="tab" aria-selected="false" aria-controls="module-report" class="tab-btn" title="Relatório (Alt+6)">
+                    <span class="tab-ico" aria-hidden="true">📈</span><span class="tab-label">Relatório</span><kbd class="tab-key">6</kbd>
                 </button>
             </nav>
 
@@ -1001,6 +1005,90 @@
     </div>
 
 
+    <!-- =====================================================================
+         MODULE: 📈 RELATÓRIO (manual, na estrutura da Meta: campanha → anúncios)
+         ===================================================================== -->
+    <div id="module-report" role="tabpanel" class="hidden flex-1 w-full animate-fade-in rp-root">
+        <header class="rp-head">
+            <div>
+                <h2>📈 Relatório</h2>
+                <p>Digite gasto, ROAS e IC de cada anúncio, na estrutura da Meta, e envie o resumo no WhatsApp.</p>
+            </div>
+            <div class="rp-head-actions">
+                <label class="rp-date" title="Data do relatório">📅 <input id="rp-date" type="date" class="fld" aria-label="Data do relatório"></label>
+                <button id="rp-btn-paste" type="button" class="rp-btn primary" title="Colar a tabela de uma campanha copiada do RedTrack — V (ou Ctrl V na aba)">📋 Colar do RedTrack</button>
+                <button id="rp-btn-repeat" type="button" class="rp-btn" title="Trazer as campanhas e anúncios do último relatório salvo, com os números em branco — R">⟳ Repetir estrutura</button>
+                <button id="rp-btn-goals" type="button" class="rp-btn" title="Metas de ROAS — M">🎯 Metas</button>
+                <button id="rp-btn-clear" type="button" class="rp-btn danger" title="Limpar o relatório de hoje (o histórico salvo continua) — X">🧹 Limpar</button>
+            </div>
+        </header>
+
+        <div class="rp-app">
+            <section class="rp-main">
+                <div id="rp-kpis" class="rp-kpis" aria-live="polite"></div>
+
+                <div id="rp-camps" class="rp-camps"></div>
+
+                <div id="rp-empty" class="rp-empty">
+                    <div class="rp-empty-ico">📣</div>
+                    <h3>Comece pela campanha</h3>
+                    <p>Copie no RedTrack a tabela de uma campanha (linha da campanha + anúncios) e cole aqui — uma campanha por vez. Ou digite à mão.</p>
+                    <div class="rp-empty-actions">
+                        <button id="rp-empty-paste" type="button" class="rp-btn primary">📋 Colar do RedTrack</button>
+                        <button id="rp-empty-add" type="button" class="rp-btn">＋ Campanha à mão</button>
+                        <button id="rp-empty-repeat" type="button" class="rp-btn" hidden>⟳ Repetir estrutura</button>
+                    </div>
+                </div>
+
+                <button id="rp-btn-add-camp" type="button" class="rp-add-camp" title="Nova campanha — N">＋ Campanha</button>
+
+                <datalist id="rp-dl-camps"></datalist>
+                <datalist id="rp-dl-ads"></datalist>
+
+                <details id="rp-history" class="rp-card rp-history">
+                    <summary><span>🕘 Relatórios salvos</span><small id="rp-history-count"></small><span class="rp-chev" aria-hidden="true">▾</span></summary>
+                    <div id="rp-history-list" class="rp-history-list"></div>
+                </details>
+            </section>
+
+            <aside class="rp-side">
+                <div class="rp-card rp-text-card">
+                    <div class="rp-text-head">
+                        <h3>💬 Texto para o WhatsApp</h3>
+                        <span id="rp-text-state" class="rp-muted"></span>
+                    </div>
+                    <label class="rp-style">Estilo
+                        <select id="rp-style" class="fld" aria-label="Estilo do texto">
+                            <option value="simple">Simples — AD - vendas - ROAS = 2.6 - IC = 28</option>
+                            <option value="detailed">Detalhado — com emojis e cores</option>
+                        </select>
+                    </label>
+                    <div class="rp-opts" role="group" aria-label="O que incluir">
+                        <label><input type="checkbox" data-opt="summary" checked> Resumo geral</label>
+                        <label><input type="checkbox" data-opt="adCost" checked> Gasto de cada anúncio</label>
+                        <label><input type="checkbox" data-opt="campTotals" checked> Totais da campanha</label>
+                        <label><input type="checkbox" data-opt="actions" checked> Ação de cada anúncio</label>
+                        <label><input type="checkbox" data-opt="hideZero"> Esconder anúncios sem gasto</label>
+                        <label><input type="checkbox" data-opt="compare" checked> Comparar com o anterior</label>
+                        <label><input type="checkbox" data-opt="tasks" checked> Ações do dia (Tarefas)</label>
+                    </div>
+                    <label class="rp-notes-label" for="rp-notes">Observações / próximos passos</label>
+                    <textarea id="rp-notes" class="fld rp-notes" rows="3" placeholder="Ex.: Escalar LFRAD744 amanhã; testar ABO com 2x orçamento"></textarea>
+                    <div class="rp-preview-head">
+                        <span class="rp-muted">Prévia (pode editar antes de copiar)</span>
+                        <button id="rp-btn-regen" type="button" class="rp-link" title="Refazer o texto a partir dos números">↻ Refazer</button>
+                    </div>
+                    <textarea id="rp-text" class="fld rp-text" spellcheck="false" aria-label="Texto do relatório"></textarea>
+                    <div class="rp-text-actions">
+                        <button id="rp-btn-copy" type="button" class="rp-btn primary big" title="Copiar o texto — C (ou Ctrl Enter)">📋 Copiar texto</button>
+                        <button id="rp-btn-wa" type="button" class="rp-btn wa" title="Abrir o WhatsApp com o texto (você escolhe o contato e envia) — W">🟢 Abrir no WhatsApp</button>
+                        <button id="rp-btn-save" type="button" class="rp-btn" title="Guardar este relatório no projeto para comparar amanhã — S">💾 Salvar no histórico</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
     <!-- Barra de atalhos (conteúdo muda conforme a seção ativa) -->
     <footer id="egx-keybar" aria-label="Atalhos de teclado desta seção">
         <div class="egx-kb-ctx" id="egx-kb-ctx"><i></i><span>Visão geral</span></div>
@@ -1011,28 +1099,29 @@
     <button type="button" id="egx-kb-pill" class="egx-kb-pill" title="Mostrar barra de atalhos (Ctrl+/)">⌨ Atalhos <span class="egx-kbd">Ctrl /</span></button>
 
     <!-- Configuração (constantes do Meta Ads e modelos de validação) -->
-    <script src="js/config/validation-models.js?v=16.5"></script>
-    <script src="js/config/meta-labels.js?v=16.5"></script>
+    <script src="js/config/validation-models.js?v=18.5"></script>
+    <script src="js/config/meta-labels.js?v=18.5"></script>
     <!-- Núcleo: utilidades, armazenamento, diálogos, validação e navegação -->
-    <script src="js/core/helpers.js?v=16.5"></script>
-    <script src="js/core/storage.js?v=16.5"></script>
-    <script src="js/core/dialog.js?v=16.5"></script>
-    <script src="js/core/validation.js?v=16.5"></script>
-    <script src="js/core/shell.js?v=16.5"></script>
+    <script src="js/core/helpers.js?v=18.5"></script>
+    <script src="js/core/storage.js?v=18.5"></script>
+    <script src="js/core/dialog.js?v=18.5"></script>
+    <script src="js/core/validation.js?v=18.5"></script>
+    <script src="js/core/shell.js?v=18.5"></script>
     <!-- Módulos (cada um se registra em EGXModules) -->
-    <script src="js/modules/creator.js?v=16.5"></script>
-    <script src="js/modules/creator-sidebar.js?v=16.5"></script>
-    <script src="js/modules/extractor.js?v=16.5"></script>
-    <script src="js/modules/bulk-editor/model.js?v=16.5"></script>
-    <script src="js/modules/bulk-editor/ui.js?v=16.5"></script>
-    <script src="js/modules/tasks.js?v=16.5"></script>
+    <script src="js/modules/creator.js?v=18.5"></script>
+    <script src="js/modules/creator-sidebar.js?v=18.5"></script>
+    <script src="js/modules/extractor.js?v=18.5"></script>
+    <script src="js/modules/bulk-editor/model.js?v=18.5"></script>
+    <script src="js/modules/bulk-editor/ui.js?v=18.5"></script>
+    <script src="js/modules/tasks.js?v=18.5"></script>
+    <script src="js/modules/report.js?v=18.5"></script>
     <!-- Workspace: projetos, painel, salvamento, backups e exportações -->
-    <script src="js/core/workspace.js?v=16.5"></script>
+    <script src="js/core/workspace.js?v=18.5"></script>
     <!-- Interface -->
-    <script src="js/ui/cascade.js?v=16.5"></script>
-    <script src="js/ui/appearance.js?v=16.5"></script>
-    <script src="js/ui/home.js?v=16.5"></script>
-    <script src="js/ui/motion.js?v=16.5"></script>
-    <script src="js/ui/shortcuts.js?v=16.5"></script>
+    <script src="js/ui/cascade.js?v=18.5"></script>
+    <script src="js/ui/appearance.js?v=18.5"></script>
+    <script src="js/ui/home.js?v=18.5"></script>
+    <script src="js/ui/motion.js?v=18.5"></script>
+    <script src="js/ui/shortcuts.js?v=18.5"></script>
 </body>
 </html>

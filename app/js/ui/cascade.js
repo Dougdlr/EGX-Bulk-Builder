@@ -42,6 +42,7 @@
             [':scope > div:first-of-type', ':scope > section', ':scope > div.grid > div'],
         ],
         'nav-tab-bulk-editor': ['module-bulk-editor', [':scope > main > *:not(.hidden):not(input)']],
+        'nav-tab-report': ['module-report', [':scope > header', ':scope > section:not(.hidden)', '.rp-kpis > *', '.rp-main > .rp-card', '.rp-side > *']],
         'nav-tab-tasks': [
             'module-tasks',
             [':scope > div:first-child', ':scope > section', ':scope > .egx-td-grid > section'],

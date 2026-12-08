@@ -71,6 +71,7 @@
         { tab: 'nav-tab-extractor', name: 'Organizar criativos', ico: '🧹' },
         { tab: 'nav-tab-bulk-editor', name: 'Editar planilha', ico: '🗂️' },
         { tab: 'nav-tab-tasks', name: 'Tarefas do dia', ico: '📝' },
+        { tab: 'nav-tab-report', name: 'Relatório', ico: '📈' },
     ];
     const inLauncher = () => body.classList.contains('egx-launcher-active');
     const activeTab = () => SECTIONS.findIndex(s => byId(s.tab)?.getAttribute('aria-selected') === 'true');
@@ -91,6 +92,7 @@
         'bulk-empty': { name: 'Editar planilha · Importar', ico: '🗂️' },
         bulk: { name: 'Editar planilha', ico: '🗂️' },
         tasks: { name: 'Tarefas do dia', ico: '📝' },
+        report: { name: 'Relatório', ico: '📈' },
     };
     function context() {
         if (inLauncher()) return 'launcher';
@@ -103,6 +105,8 @@
                 return byId('bx-app')?.classList.contains('hidden') ? 'bulk-empty' : 'bulk';
             case 'nav-tab-tasks':
                 return 'tasks';
+            case 'nav-tab-report':
+                return 'report';
             default:
                 return 'dashboard';
         }
@@ -120,8 +124,8 @@
     const SHORTCUTS = [
         // Gerais
         {
-            id: 'sections', ctx: 'app', combo: ['alt+1', 'alt+2', 'alt+3', 'alt+4', 'alt+5', 'ctrl+1', 'ctrl+2', 'ctrl+3', 'ctrl+4', 'ctrl+5'],
-            show: [SEC_MOD, '1–5'], label: 'Seções', help: standalone ? 'Ir para a seção 1 a 5 (app instalado: Ctrl; no navegador: Alt)' : 'Ir para a seção 1 a 5 (no app instalado: Ctrl 1–5)', ico: '⇆', typing: true, bar: 'global', palette: false,
+            id: 'sections', ctx: 'app', combo: ['alt+1', 'alt+2', 'alt+3', 'alt+4', 'alt+5', 'alt+6', 'ctrl+1', 'ctrl+2', 'ctrl+3', 'ctrl+4', 'ctrl+5', 'ctrl+6'],
+            show: [SEC_MOD, '1–6'], label: 'Seções', help: standalone ? 'Ir para a seção 1 a 6 (app instalado: Ctrl; no navegador: Alt)' : 'Ir para a seção 1 a 6 (no app instalado: Ctrl 1–6)', ico: '⇆', typing: true, bar: 'global', palette: false,
             run: e => (e ? goSection(Number(evKey(e)) - 1) : openPalette('')),
         },
         { id: 'prev', ctx: 'app', combo: 'ctrl+arrowleft', label: 'Seção anterior', ico: '←', bar: false, run: () => goSection(activeTab() - 1) },
@@ -228,6 +232,17 @@
         { id: 't-today', ctx: 'tasks', combo: 'h', label: 'Hoje', ico: '◉', run: () => press('td-today') },
         { id: 't-urgent', ctx: 'tasks', combo: 'u', label: 'Marcar urgente', ico: '⚑', run: () => { const c = byId('td-urg'); c.checked = !c.checked; c.dispatchEvent(new Event('change', { bubbles: true })); flash(c.closest('label')); } },
         { id: 't-roll', ctx: 'tasks', combo: 'l', label: 'Levar pendentes', ico: '→', run: () => press('td-roll') },
+
+        // Relatório
+        { id: 'r-paste', ctx: 'report', combo: 'v', label: 'Colar do RedTrack', help: 'Colar a tabela de uma campanha copiada do RedTrack (Ctrl V na aba também funciona)', ico: '📋', run: () => window.EGXReportBridge?.paste() },
+        { id: 'r-camp', ctx: 'report', combo: 'n', label: 'Nova campanha', ico: '📣', run: () => window.EGXReportBridge?.addCampaign() },
+        { id: 'r-repeat', ctx: 'report', combo: 'r', label: 'Repetir estrutura', ico: '⟳', run: () => press('rp-btn-repeat') },
+        { id: 'r-copy', ctx: 'report', combo: ['c', 'ctrl+enter'], show: ['C'], label: 'Copiar texto', help: 'Copiar o texto (também Ctrl Enter dentro dos campos)', ico: '📋', run: () => press('rp-btn-copy') },
+        { id: 'r-wa', ctx: 'report', combo: 'w', label: 'Abrir no WhatsApp', ico: '🟢', run: () => press('rp-btn-wa') },
+        { id: 'r-save', ctx: 'report', combo: 's', label: 'Salvar no histórico', ico: '💾', run: () => press('rp-btn-save') },
+        { id: 'r-notes', ctx: 'report', combo: 'o', label: 'Observações', ico: '✎', run: () => focusField('rp-notes') },
+        { id: 'r-goals', ctx: 'report', combo: 'm', label: 'Metas', ico: '🎯', bar: false, run: () => press('rp-btn-goals') },
+        { id: 'r-clear', ctx: 'report', combo: 'x', label: 'Limpar', ico: '🧹', run: () => press('rp-btn-clear') },
     ];
 
     /* ---------- Teclas ---------- */
@@ -333,7 +348,7 @@
         if (e.key === 'Control' || e.key === 'Shift' || e.key === 'Meta') return;
         if (tipsOn()) {
             setTips(false);
-            const n = /^(Digit|Numpad)[0-5]$/.test(e.code) ? Number(e.code.slice(-1)) : /^[0-5]$/.test(e.key) ? Number(e.key) : -1;
+            const n = /^(Digit|Numpad)[0-6]$/.test(e.code) ? Number(e.code.slice(-1)) : /^[0-6]$/.test(e.key) ? Number(e.key) : -1;
             if (n >= 0 && !e.ctrlKey && !e.altKey) {
                 e.preventDefault();
                 e.stopPropagation();
@@ -462,6 +477,7 @@
         [body, ['class']],
         [byId('meta-step-2'), ['class']],
         [byId('bx-app'), ['class']],
+        [byId('rp-app'), ['class']],
         [byId('bx-selbar'), ['hidden']],
         [byId('be-btn-undo'), ['disabled']],
         [byId('be-btn-redo'), ['disabled']],
@@ -665,7 +681,7 @@
     }
 
     /* Folha de atalhos */
-    const HELP_ORDER = ['launcher', 'dashboard', 'meta', 'meta2', 'extractor', 'bulk-empty', 'bulk', 'tasks'];
+    const HELP_ORDER = ['launcher', 'dashboard', 'meta', 'meta2', 'extractor', 'bulk-empty', 'bulk', 'tasks', 'report'];
     function openHelp() {
         if (overlay && overlay.querySelector('.egx-help')) return closeOverlay();
         const ctx = context();

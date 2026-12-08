@@ -430,6 +430,8 @@
             return out.sort((a, b) => b.day.localeCompare(a.day));
         },
         goTo: k => go(k),
+        // Textos das tarefas concluídas num dia (AAAA-MM-DD) — usado pelo Relatório ("Ações de hoje")
+        doneOn: k => (db.days[k] || []).filter(t => t.done).map(t => t.text),
     };
     window.EGXTasksBridge = api;
     window.EGXModules?.register('tasks', api);
